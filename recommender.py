@@ -12,8 +12,8 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 pd.options.mode.chained_assignment = None
 
-# Data folder: the CSV files are in data/, next to the src/ folder
-pasta = Path(__file__).resolve().parent.parent / 'data'
+# Data folder: the CSV files are in datasets
+pasta = Path(datasets).resolve().parent.parent / 'data'
 df_filmes = pd.read_csv(pasta / 'dataset_filmes.csv')
 df_elenco = pd.read_csv(pasta / 'dataset_elenco.csv')
 
@@ -25,13 +25,11 @@ print(df_elenco.shape)
 
 # View
 print(df_filmes.head())
-
 print(df_elenco.head())
 
 ## Data organization and cleaning
 
 # Identify what the datasets have in common, remove nulls, handle the dictionaries and define the important columns
-
 # Merge
 df_filmes = df_filmes.merge(df_elenco, on = 'title')
 
